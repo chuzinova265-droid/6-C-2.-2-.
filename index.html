@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Словарный диктант № 2</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; max-width: 700px; margin: 20px auto; background: #e0f7fa; color: #333; padding: 15px; }
+        .container { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border: 3px solid #4fc3f7; position: relative; overflow: hidden; }
+        h1 { color: #0277bd; text-align: center; margin-top: 0; }
+        .devisor { text-align: center; font-size: 1.2em; color: #d81b60; font-weight: bold; margin-bottom: 20px; }
+        .instruction { text-align: center; font-size: 1.1em; color: #00796b; font-weight: bold; margin-bottom: 20px; background: #e0f2f1; padding: 10px; border-radius: 10px; }
+        .question { margin-bottom: 20px; border: 2px solid #b3e5fc; padding: 15px; border-radius: 12px; background: #fff; }
+        .q-emoji { display: block; text-align: center; font-size: 50px; margin-bottom: 10px; }
+        .question p { font-weight: bold; font-size: 1.1em; margin-top: 0; white-space: pre-line; text-align: center; }
+        .option { margin: 10px 0; display: block; cursor: pointer; padding: 12px; border-radius: 8px; background: #f1f8ff; border: 1px solid #cce3f5; transition: 0.2s; }
+        .option:hover { background: #e1f5fe; transform: translateX(5px); }
+        .option span { font-size: 1.3em; font-weight: bold; }
+        input[type="radio"] { transform: scale(1.3); margin-right: 10px; }
+        .btn-main { display: block; width: 100%; max-width: 300px; margin: 20px auto; padding: 15px; background: #ff7043; color: white; border: none; border-radius: 50px; font-size: 1.2em; font-weight: bold; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .btn-main:hover { background: #f4511e; }
+        .btn-main:disabled { background: #cccccc; cursor: not-allowed; }
+        .name-input { padding: 15px; width: 100%; box-sizing: border-box; margin-bottom: 15px; border: 2px solid #4fc3f7; border-radius: 10px; font-size: 1.1em; }
+        .hidden { display: none; }
+        .correct-answer { border-left: 10px solid #4caf50; background: #e8f5e9; }
+        .wrong-answer { border-left: 10px solid #f44336; background: #ffebee; }
+        .feedback { font-weight: bold; margin-top: 10px; display: block; }
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .star { position: absolute; font-size: 24px; opacity: 0; animation: star-fly 2s ease-out forwards; }
+        @keyframes star-fly {
+            0% { transform: translate(0, 0) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+        }
+        .result-container { position: relative; z-index: 2; background: white; padding: 30px; border-radius: 20px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- ЭКРАН 1 -->
+    <div id="setup">
+        <h1>Словарный диктант № 2</h1>
+        <div class="devisor">Ошибкам — бой, словарь — со мной!</div>
+        <p style="text-align: center;">Привет! Напиши своё имя и фамилию:</p>
+        <input type="text" id="studentName" class="name-input" placeholder="Иван Иванов">
+        <button class="btn-main" onclick="startTest()">Начать приключение!</button>
+    </div>
+
+    <!-- ЭКРАН 2 -->
+    <div id="quiz" class="hidden">
+        <div class="instruction">🌟 Отгадай загадку. Выбери верный ответ! 🌟</div>
+        
+        <div id="questions-list">
+            <!-- Вопрос 1 -->
+            <div class="question" data-answer="лопата">
+                <span class="q-emoji">⛏️</span>
+                <p>Железный нос в землю врос.
+Роет, копает, землю взрыхляет.</p>
+                <label class="option"><input type="radio" name="q1" value="лопта"> <span>лопта</span></label>
+                <label class="option"><input type="radio" name="q1" value="лапата"> <span>лапата</span></label>
+                <label class="option"><input type="radio" name="q1" value="лопата"> <span>лопата</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 2 -->
+            <div class="question" data-answer="дятел">
+                <span class="q-emoji">🐦</span>
+                <p>Кто в лесу деревья лечит
+Не жалея головы?
+Тяжела его работа – 
+Целый день долбить стволы.</p>
+                <label class="option"><input type="radio" name="q2" value="дятел"> <span>дятел</span></label>
+                <label class="option"><input type="radio" name="q2" value="дятил"> <span>дятил</span></label>
+                <label class="option"><input type="radio" name="q2" value="дятл"> <span>дятл</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 3 -->
+            <div class="question" data-answer="картина">
+                <span class="q-emoji">🖼️</span>
+                <p>Возьму я краски, кисть, 
+Нарисую дом и лес, и речку ввысь...</p>
+                <label class="option"><input type="radio" name="q3" value="картина"> <span>картина</span></label>
+                <label class="option"><input type="radio" name="q3" value="кортина"> <span>кортина</span></label>
+                <label class="option"><input type="radio" name="q3" value="карина"> <span>карина</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 4 -->
+            <div class="question" data-answer="корзина">
+                <span class="q-emoji">🧺</span>
+                <p>Когда за грибами ты в рощу идёшь,
+Её непременно с собою берёшь.</p>
+                <label class="option"><input type="radio" name="q4" value="карзина"> <span>карзина</span></label>
+                <label class="option"><input type="radio" name="q4" value="корзина"> <span>корзина</span></label>
+                <label class="option"><input type="radio" name="q4" value="козина"> <span>козина</span></label>             
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 5 -->
+            <div class="question" data-answer="лисица">
+                <span class="q-emoji">🦊</span>
+                <p>Всех в лесу она хитрей, 
+Шубка рыжая на ней.
+А зовут её ...</p>
+                <label class="option"><input type="radio" name="q5" value="лисица"> <span>лисица</span></label>
+                <label class="option"><input type="radio" name="q5" value="лесица"> <span>лесица</span></label>
+                <label class="option"><input type="radio" name="q5" value="лис"> <span>лис</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 6 -->
+            <div class="question" data-answer="одежда">
+                <span class="q-emoji">👕</span>
+                <p>Брюки и пиджак вдвоём
+Мы .... назовём.</p>
+                <label class="option"><input type="radio" name="q6" value="одежа"> <span>одежа</span></label>
+                <label class="option"><input type="radio" name="q6" value="адежда"> <span>адежда</span></label>
+                <label class="option"><input type="radio" name="q6" value="одежда"> <span>одежда</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 7 -->
+            <div class="question" data-answer="коньки">
+                <span class="q-emoji">⛸️</span>
+                <p>Льда коснулись - покатились,
+В танце быстром закружились.</p>
+                <label class="option"><input type="radio" name="q7" value="коньки"> <span>коньки</span></label>
+                <label class="option"><input type="radio" name="q7" value="гонки"> <span>гонки</span></label>
+                <label class="option"><input type="radio" name="q7" value="каньки"> <span>каньки</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 8 -->
+            <div class="question" data-answer="обед">
+                <span class="q-emoji">🍲</span>
+                <p>После школы мы идем,
+Руки моем, суп берем.
+Вкусно пахнет от котлет —
+Значит, начался...</p>
+                <label class="option"><input type="radio" name="q8" value="абед"> <span>абед</span></label>
+                <label class="option"><input type="radio" name="q8" value="обед"> <span>обед</span></label>
+                <label class="option"><input type="radio" name="q8" value="объед"> <span>объед</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 9 -->
+            <div class="question" data-answer="овощи">
+                <span class="q-emoji">🥕</span>
+                <p>Свекла́, огурчик и томат —
+Стать салатом все спешат.
+На грядках дружно приживались,
+Одним словом назывались!</p>
+                <label class="option"><input type="radio" name="q9" value="оващи"> <span>оващи</span></label>
+                <label class="option"><input type="radio" name="q9" value="овощ"> <span>овощ</span></label>
+                <label class="option"><input type="radio" name="q9" value="овощи"> <span>овощи</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 10 -->
+            <div class="question" data-answer="обезьяна">
+                <span class="q-emoji">🐒</span>
+                <p>На ветках качается,
+Хвостом цепляется.
+Любит сладкие бананы —
+Это...</p>
+                <label class="option"><input type="radio" name="q10" value="абезьяна"> <span>абезьяна</span></label>
+                <label class="option"><input type="radio" name="q10" value="обезьяна"> <span>обезьяна</span></label>
+                <label class="option"><input type="radio" name="q10" value="обезьйана"> <span>обезьйана</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 11 -->
+            <div class="question" data-answer="праздник">
+                <span class="q-emoji">🎉</span>
+                <p>Красный день в календаре, 
+Радость дарит детворе.
+Торт, подарки и печенье - 
+Это ... и веселье.</p>
+                <label class="option"><input type="radio" name="q11" value="празник"> <span>празник</span></label>
+                <label class="option"><input type="radio" name="q11" value="празднек"> <span>празднек</span></label>
+                <label class="option"><input type="radio" name="q11" value="праздник"> <span>праздник</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 12 -->
+            <div class="question" data-answer="капуста">
+                <span class="q-emoji">🥬</span>
+                <p>Как одела сто рубах, 
+Захрустела на зубах.</p>
+                <label class="option"><input type="radio" name="q12" value="копуста"> <span>копуста</span></label>
+                <label class="option"><input type="radio" name="q12" value="капуста"> <span>капуста</span></label>
+                <label class="option"><input type="radio" name="q12" value="капузта"> <span>капузта</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 13 -->
+            <div class="question" data-answer="ветер">
+                <span class="q-emoji">💨</span>
+                <p>Тучи нагоняет,
+Воет, задувает.
+По све́ту ры́щет,
+Поёт да сви́щет.</p>
+                <label class="option"><input type="radio" name="q13" value="ветер"> <span>ветер</span></label>
+                <label class="option"><input type="radio" name="q13" value="ветир"> <span>ветир</span></label>
+                <label class="option"><input type="radio" name="q13" value="витрище"> <span>витрище</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+            <!-- Вопрос 14 -->
+            <div class="question" data-answer="весело">
+                <span class="q-emoji">😄</span>
+                <p>Мы решили поиграть,
+Стали змея запускать,
+Распевали песенки,
+Было очень…</p>
+                <label class="option"><input type="radio" name="q14" value="весило"> <span>весило</span></label>
+                <label class="option"><input type="radio" name="q14" value="весела"> <span>весела</span></label>
+                <label class="option"><input type="radio" name="q14" value="весело"> <span>весело</span></label>
+                <span class="feedback hidden"></span>
+            </div>
+        </div>
+        <button id="submit-btn" class="btn-main" onclick="submitTest()">Сдать работу 🚀</button>
+    </div>
+
+    <div id="resultMessage" class="hidden"></div>
+</div>
+
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx3_gkdieykO_DkzMSvHBbfQZA1t-EtdtsdNoX2_RawKCdg7TY-AYKvA9cLIi_E2rBoeA/exec'; 
+
+    function startTest() {
+        const nameVal = document.getElementById('studentName').value.trim();
+        if (nameVal === "") {
+            alert('Пожалуйста, введи имя!');
+            return;
+        }
+        document.getElementById('setup').style.display = 'none';
+        document.getElementById('quiz').classList.remove('hidden');
+        window.scrollTo(0, 0);
+    }
+
+    function createStars() {
+        const starsContainer = document.createElement('div');
+        starsContainer.className = 'stars';
+        document.querySelector('.container').appendChild(starsContainer);
+        
+        const starEmojis = ['⭐', '🌟', '✨', '💫', '☄️'];
+        const colors = ['#ffeb3b', '#ff9800', '#e91e63', '#9c27b0', '#2196f3'];
+        
+        for (let i = 0; i < 25; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.textContent = starEmojis[Math.floor(Math.random() * starEmojis.length)];
+            star.style.color = colors[Math.floor(Math.random() * colors.length)];
+            star.style.left = '50%';
+            star.style.top = '50%';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = 100 + Math.random() * 300;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            
+            star.style.setProperty('--tx', `${tx}px`);
+            star.style.setProperty('--ty', `${ty}px`);
+            
+            starsContainer.appendChild(star);
+        }
+        
+        setTimeout(() => {
+            starsContainer.remove();
+        }, 2000);
+    }
+
+    async function submitTest() {
+        const nameVal = document.getElementById('studentName').value.trim();
+        const questions = document.querySelectorAll('.question');
+        let score = 0;
+        
+        document.getElementById('submit-btn').disabled = true;
+        document.getElementById('submit-btn').innerText = "Отправка...";
+
+        questions.forEach((q, index) => {
+            const qName = "q" + (index + 1);
+            const selected = document.querySelector(`input[name="${qName}"]:checked`);
+            const correctAnswer = q.getAttribute('data-answer');
+            const feedback = q.querySelector('.feedback');
+            feedback.classList.remove('hidden');
+
+            if (selected && selected.value === correctAnswer) {
+                score++;
+                q.classList.add('correct-answer');
+                feedback.innerText = "✅ Правильно!";
+                feedback.style.color = "green";
+            } else {
+                q.classList.add('wrong-answer');
+                feedback.innerText = "❌ Ответ: " + correctAnswer;
+                feedback.style.color = "red";
+            }
+            q.querySelectorAll('input').forEach(i => i.disabled = true);
+        });
+
+        const errors = questions.length - score;
+        let motivation = "";
+        
+        if (errors === 0) {
+            motivation = "Молодец! Словарные слова знаешь!";
+        } else if (errors <= 5) {
+            motivation = "Не огорчайся! Заставь себя выучить словарные слова!";
+        } else {
+            motivation = "Не ленись! Заставь себя выучить словарные слова!";
+        }
+
+        const resDiv = document.getElementById('resultMessage');
+        resDiv.classList.remove('hidden');
+        resDiv.innerHTML = `
+            <div class="result-container">
+                <h2 style="text-align:center; color:#0277bd;">Диктант завершён!</h2>
+                <div style="text-align:center; font-size:1.5em; margin:20px 0;">
+                    <strong>${nameVal}</strong>, твой результат:<br>
+                    <span style="font-size:2em; color:#4caf50;">${score} из ${questions.length}</span>
+                </div>
+                <div style="text-align:center; font-size:1.3em; color:#d81b60; margin:20px 0; font-weight:bold;">
+                    ${motivation}
+                </div>
+                <div style="text-align:center; color:#666; margin-top:30px;">
+                    Результат отправлен учителю 📤
+                </div>
+            </div>
+        `;
+
+        createStars();
+
+        try {
+            await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: nameVal, correct: score, total: questions.length })
+            });
+        } catch (e) {
+            console.log("Результат сохранён локально");
+        }
+    }
+</script>
+</body>
+</html>
